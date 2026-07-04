@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أجمل عروسة - تهنئة خطوبة</title>
+    <style>
+        /* إعدادات الخطوط والصفحة العامة */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle, #2d1b33 0%, #110914 100%);
+            color: #fff;
+            font-family: 'Cairo', 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* خلفية النجوم اللامعة الهادئة */
+        .stars {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: transparent url('https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?q=80&w=1000') repeat;
+            opacity: 0.12;
+            z-index: -1;
+        }
+
+        /* الأقسام المخفية والتنقل */
+        section {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            max-width: 600px;
+            padding: 20px;
+            animation: fadeIn 0.8s ease-in-out forwards;
+        }
+
+        section.active {
+            display: flex;
+        }
+
+        /* العناوين وتنسيق الخطوط */
+        .main-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-style: italic;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .main-title span {
+            font-size: 1.6rem;
+            font-weight: 300;
+            font-family: 'Cairo', sans-serif;
+            color: #dfb2e2;
+        }
+
+        .subtitle {
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            color: #cca4ce;
+            margin-bottom: 15px;
+        }
+
+        .mini-text {
+            font-size: 0.95rem;
+            color: #b3a2b5;
+            margin-bottom: 35px;
+        }
+
+        /* العداد التنازلي الأنيق */
+        .countdown {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .time-box {
+            background: rgba(255, 255, 255, 0.04);
+            padding: 15px 20px;
+            border-radius: 12px;
+            min-width: 85px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .time-box span {
+            font-size: 2rem;
+            font-weight: 700;
+            display: block;
+            color: #fff;
+        }
+
+        .time-box p {
+            font-size: 0.75rem;
+            color: #cca4ce;
+            margin-top: 5px;
+        }
+
+        /* أزرار التنقل المضيئة */
+        .btn {
+            background: transparent;
+            border: 1px solid #cca4ce;
+            color: #fff;
+            padding: 12px 35px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .btn:hover {
+            background: #cca4ce;
+            color: #110914;
+            box-shadow: 0 0 20px rgba(204, 164, 206, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* صندوق التهنئة المخصص */
+        .letter-box {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 30px;
+            border-radius: 20px;
+            line-height: 2;
+            margin-bottom: 30px;
+            text-align: justify;
+        }
+
+        .letter-box h3 {
+            color: #dfb2e2;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        /* الأنيميشن الخاص بالخاتم */
+        .gift-box {
+            font-size: 5.5rem;
+            cursor: pointer;
+            margin: 30px 0;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            filter: drop-shadow(0 0 10px rgba(223, 178, 226, 0.3));
+        }
+        .gift-box:hover {
+            transform: scale(1.25) rotate(10deg);
+        }
+
+        /* معرض صور البولاروايد العتيق */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .polaroid {
+            background: #fff;
+            padding: 10px 10px 20px 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            transform: rotate(-3deg);
+            transition: transform 0.3s ease;
+        }
+
+        .polaroid:nth-child(even) {
+            transform: rotate(4deg);
+        }
+
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.05);
+            z-index: 5;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+        }
+
+        .polaroid p {
+            color: #222;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* الفيديوهات والملتيميديا */
+        .video-container video {
+            width: 100%;
+            max-width: 450px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+        }
+
+        /* حركة الظهور السلس */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+    <!-- خطوط عربية وأجنبية أنيقة وناعمة -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;1,600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- خلفية النجوم المتلألئة -->
+    <div class="stars"></div>
+
+    <!-- 1. قسم العداد التنازلي -->
+    <section id="section1" class="active">
+        <p class="subtitle">✨ COUNTDOWN TO THE BIG DAY ✨</p>
+        <h1 class="main-title">She Said Yes!<br><span>Our Bride is Coming</span></h1>
+        <p class="mini-text">العد التنازلي لأجمل عروسة... الساعات بتمر علشان نشوفك احلي عروسة ❤️</p>
+        
+        <div class="countdown" dir="ltr">
+            <div class="time-box"><span id="days">00</span><p>أيام</p></div>
+            <div class="time-box"><span id="hours">00</span><p>ساعات</p></div>
+            <div class="time-box"><span id="minutes">00</span><p>دقائق</p></div>
+            <div class="time-box"><span id="seconds">00</span><p>ثواني</p></div>
+        </div>
+
+        <button class="btn" onclick="nextSection('section2')">✨ افتحي المفاجأة ✨</button>
+    </section>
+
+    <!-- 2. قسم مفاجأة الخاتم -->
+    <section id="section2">
+        <p class="subtitle">✨ لـ أرق عروسة في الدنيا ✨</p>
+        <div class="gift-box" onclick="nextSection('section3')">
+            💍
+        </div>
+        <p class="mini-text">اضغطي على الخاتم علشان تشوفي رسالتي ليكي... 🎉</p>
+    </section>
+
+    <!-- 3. قسم رسالة التهنئة بالخطوبة -->
+    <section id="section3">
+        <h1 class="main-title">Happy Engagement</h1>
+        <div class="letter-box">
+            <h3>ألف مبروك يا روح قلبي ❤️💍</h3>
+            <p>مش قادرة أوصف لك فرحتي بيكي قد إيه! كبرنا وبقيتي أجمل عروسة في الدنيا كلها. ربنا يتمم لك على خير ويسعد أيامك الجاية ويجعلها مليانة حب وفرحة تليق بقلبك الطيب الجميل.</p>
+            <p>دايماً جنبك ودايماً فرحانة بيكي يا أجدع صاحبة وأخت في الدنيا... ✨</p>
+        </div>
+        <button class="btn" onclick="nextSection('section4')">شوفي ذكرياتنا سوا 📸</button>
+    </section>
+
+    <!-- 4. قسم معرض صور البولاروايد -->
+    <section id="section4">
+        <h1 class="main-title">Our Memories</h1>
+        <p class="subtitle">كل لحظة حلوة متسجلة in my heart ✨</p>
+        
+        <div class="gallery">
+            <div class="polaroid"><img src="ايام الجامعة.jpg" alt="Memory"><p>أيام الجامعة 🤍</p></div>
+            <div class="polaroid"><img src="ضحكتنا سوا.jpg" alt="Memory"><p>ضحكتنا سوا ✨</p></div>
+            <div class="polaroid"><img src="اجدع صحاب.jpg" alt="Memory"><p>أجدع صحاب ♾️</p></div>
+            <div class="polaroid"><img src="سند لبعض.jpg" alt="Memory"><p>سند لبعض دايماً 🥰</p></div>
+        </div>
+        
+        <button class="btn" onclick="nextSection('section5')">شوفي الفيديو 🎬</button>
+    </section>
+
+    <!-- 5. قسم الفيديو والمرحلة الأخيرة -->
+    <section id="section5">
+        <h1 class="main-title">A Moment For You</h1>
+        <p class="subtitle">رسالة خاصة بالفيديو ليكي 🎥</p>
+        
+        <div class="video-container">
+            <video controls>
+                <source src="ذكري.mp4" type="video/mp4">
+                متصفحك لا يدعم تشغيل الفيديو الحركي.
+            </video>
+        </div>
+        <button class="btn" onclick="location.reload()">نعيد من الأول؟ 🔄</button>
+    </section>
+
+    <script>
+        // التعديل هنا: تم ضبط التاريخ ليوم 17 يوليو 2026 الساعة 6 مساءً (18:00)
+        const targetDate = new Date("2026-07-17T18:00:00").getTime();
+
+        const countdownFunction = setInterval(() => {
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            // حساب الأيام والساعات والدقائق والثواني تلقائياً من الوقت الحالي
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            // عرض الأرقام في الـ HTML
+            document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+            document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+            document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+            document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+
+            // لو العداد خلص أو الوقت عدا
+            if (difference < 0) {
+                clearInterval(countdownFunction);
+                document.getElementById("days").innerText = "00";
+                document.getElementById("hours").innerText = "00";
+                document.getElementById("minutes").innerText = "00";
+                document.getElementById("seconds").innerText = "00";
+            }
+        }, 1000);
+
+        // دالة الانتقال بين الأقسام
+        function nextSection(sectionId) {
+            const activeSection = document.querySelector('section.active');
+            if (activeSection) {
+                activeSection.classList.remove('active');
+            }
+            
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
